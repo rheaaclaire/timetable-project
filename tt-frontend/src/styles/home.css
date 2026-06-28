@@ -1,0 +1,57 @@
+.home-container {
+  display: grid;
+  gap: 22px;
+}
+
+.welcome-text {
+  margin: 0;
+  font-size: clamp(1.9rem, 2.6vw, 2.8rem);
+  line-height: 1.05;
+  color: #16213e;
+}
+
+.dashboard-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  padding: 26px;
+  border: 1px solid rgba(35, 65, 94, 0.12);
+  border-radius: 24px;
+  background: #fffdf9;
+}
+
+.overview-stats {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.overview-stats div {
+  min-width: 150px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: #f4efe4;
+  border: 1px solid rgba(35, 65, 94, 0.08);
+}
+
+.overview-stats strong {
+  display: block;
+  color: #16213e;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.overview-stats span {
+  display: block;
+  margin-top: 8px;
+  color: #526174;
+  font-weight: 700;
+}
+
+@media (max-width: 900px) {
+  .dashboard-overview {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
