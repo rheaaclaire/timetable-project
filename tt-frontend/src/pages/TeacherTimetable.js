@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import ExcelJS from "exceljs";
 import API from "../services/api";
+import DailyPlanner from "./DailyPlanner";
 
 const DAY_ORDER = ["MON", "TUE", "WED", "THU", "FRI", "SAT"];
 const REQUEST_TIMES = [
@@ -1052,13 +1053,14 @@ function TeacherTimetable({ user, activeTab = "timetable" }) {
   );
 
   const renderActiveTab = () => {
-    if (activeTab === "attendance") return renderAttendance();
-    if (activeTab === "availability") return renderAvailability();
-    if (activeTab === "request") return renderRequest();
-    if (activeTab === "notifications") return renderNotifications();
-    if (activeTab === "mine") return renderMyRequests();
-    return renderTimetable();
-  };
+  if (activeTab === "attendance") return renderAttendance();
+  if (activeTab === "availability") return renderAvailability();
+  if (activeTab === "request") return renderRequest();
+  if (activeTab === "notifications") return renderNotifications();
+  if (activeTab === "mine") return renderMyRequests();
+  if (activeTab === "planner") return <DailyPlanner user={user} />;
+  return renderTimetable();
+};
 
   return (
     <div className="page-section">
