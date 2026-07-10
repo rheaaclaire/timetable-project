@@ -8,6 +8,7 @@ import Upload from "./pages/Upload";
 import Generate from "./pages/Generate";
 import ViewTimetable from "./pages/ViewTimetable";
 import TeacherTimetable from "./pages/TeacherTimetable";
+import StudentPlannerView from "./pages/StudentPlannerView";
 
 import "./styles/layout.css";
 
@@ -61,63 +62,74 @@ function App() {
   const role = user.role;
 
   const renderPage = () => {
-    if (page === "calendar") {
-      return <Calendar />;
-    }
+  if (page === "calendar") {
+    return <Calendar user={user} />;
+  }
 
-    if (role === "teacher") {
-      return (
-        <TeacherTimetable
-          user={user}
-          activeTab={page.replace("teacher-", "")}
-        />
-      );
-    }
+  if (role === "student" && page === "student-planner") {
+    return (
+      <StudentPlannerView
+        user={user}
+        department={department}
+        year={year}
+        semester={semester}
+      />
+    );
+  }
 
-    if (page === "home") {
-      return <Home user={user} setPage={setPage} />;
-    }
+  if (role === "teacher") {
+    return (
+      <TeacherTimetable
+        user={user}
+        activeTab={page.replace("teacher-", "")}
+      />
+    );
+  }
 
-    if (role === "admin" && page === "upload") {
-      return (
-        <Upload
-          department={department}
-          year={year}
-          semester={semester}
-        />
-      );
-    }
-
-    if (role === "admin" && page === "generate") {
-      return (
-        <Generate
-          department={department}
-          year={year}
-          semester={semester}
-          onGenerated={() => {
-            setRefreshToken((value) => value + 1);
-            setPage("view");
-          }}
-        />
-      );
-    }
-
-    if (page === "view") {
-      return (
-        <ViewTimetable
-          department={department}
-          year={year}
-          semester={semester}
-          refreshToken={refreshToken}
-          onRefresh={() => setRefreshToken((value) => value + 1)}
-          canEdit={role === "admin"}
-          canExport={role === "admin"}
-        />
-      );
-    }
-
+  if (page === "home") {
     return <Home user={user} setPage={setPage} />;
-  };
+  }
+
+  if (role === "admin" && page === "upload") {
+    return (
+      <Upload
+        department={department}
+        year={year}
+        semester={semester}
+      />
+    );
+  }
+
+  if (role === "admin" && page === "generate") {
+    return (
+      <Generate
+        department={department}
+        year={year}
+        semester={semester}
+        onGenerated={() => {
+          setRefreshToken((value) => value + 1);
+          setPage("view");
+        }}
+      />
+    );
+  }
+
+  if (page === "view") {
+    return (
+      <ViewTimetable
+        department={department}
+        year={year}
+        semester={semester}
+        refreshToken={refreshToken}
+        onRefresh={() => setRefreshToken((value) => value + 1)}
+        canEdit={role === "admin"}
+        canExport={true}
+      />
+    );
+  }
+
+  return <Home user={user} setPage={setPage} />;
+};
 
   return (
     <div className="app-layout">

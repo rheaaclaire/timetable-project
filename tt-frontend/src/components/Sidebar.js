@@ -14,17 +14,18 @@ function Sidebar({ setPage, user, onLogout, page }) {
         ]
       : role === "teacher"
       ? [
-         { id: "teacher-timetable", label: "My Timetable" },
-         { id: "teacher-attendance", label: "Attendance" },
-         { id: "teacher-availability", label: "Free Faculty" },
-         { id: "teacher-request", label: "Send Request" },
-         { id: "teacher-notifications", label: "Requests Received" },
-         { id: "teacher-mine", label: "Requests Sent" },
-         { id: "teacher-planner", label: "Daily Planner" },
-         { id: "calendar", label: "Calendar" }
-       ]
+          { id: "teacher-timetable", label: "My Timetable" },
+          { id: "teacher-attendance", label: "Attendance" },
+          { id: "teacher-availability", label: "Free Faculty" },
+          { id: "teacher-request", label: "Send Request" },
+          { id: "teacher-notifications", label: "Requests Received" },
+          { id: "teacher-mine", label: "Requests Sent" },
+          { id: "teacher-planner", label: "Daily Planner" },
+          { id: "calendar", label: "Calendar" }
+        ]
       : [
           { id: "view", label: "View Timetable" },
+          { id: "student-planner", label: "Daily Planner" },
           { id: "calendar", label: "Calendar" }
         ];
 
