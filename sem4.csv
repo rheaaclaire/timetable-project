@@ -1,0 +1,9 @@
+Field,Type,Null,Key,Default,Extra
+id,int,NO,PRI,NULL,auto_increment
+title,varchar(150),NO,,NULL,
+description,text,YES,,NULL,
+event_date,date,NO,,NULL,
+department,varchar(50),YES,,ALL,
+event_type,varchar(50),YES,,GENERAL,
+created_by,varchar(100),YES,,NULL,
+created_at,timestamp,YES,,CURRENT_TIMESTAMP,DEFAULT_GENERATED
